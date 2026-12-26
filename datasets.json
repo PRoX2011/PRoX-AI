@@ -1,0 +1,291 @@
+{
+  "raw_dir": "data/raw",
+  "tokenizer": {
+    "chat": "smoltalk",
+    "text": "fineweb"
+  },
+  "pretrain": [
+    {
+      "name": "fineweb",
+      "path": "fineweb-edu",
+      "pattern": "**/*.parquet",
+      "text_field": "text",
+      "epochs": {
+        "fluorite": 1,
+        "quartz": 1
+      },
+      "hf": {
+        "repo": "HuggingFaceFW/fineweb-edu",
+        "file_pattern": "sample/10BT/{i:03d}_00000.parquet",
+        "count": 4
+      }
+    },
+    {
+      "name": "wiki",
+      "path": "wikipedia-en",
+      "pattern": "**/*.parquet",
+      "parser": "wiki",
+      "epochs": {
+        "fluorite": 2,
+        "quartz": 1
+      },
+      "hf": {
+        "repo": "wikimedia/wikipedia",
+        "file_pattern": "20231101.en/train-{i:05d}-of-00041.parquet",
+        "count": 10
+      }
+    },
+    {
+      "name": "simplewiki",
+      "path": "wikipedia-simple",
+      "pattern": "**/*.parquet",
+      "parser": "wiki",
+      "epochs": {
+        "fluorite": 4,
+        "quartz": 1
+      },
+      "hf": {
+        "repo": "wikimedia/wikipedia",
+        "files": [
+          "20231101.simple/train-00000-of-00001.parquet"
+        ]
+      }
+    },
+    {
+      "name": "pes2o",
+      "path": "pes2o",
+      "pattern": "**/*.json.gz",
+      "text_field": "text",
+      "epochs": {
+        "fluorite": 1,
+        "quartz": 0.4
+      },
+      "hf": {
+        "repo": "allenai/peS2o",
+        "file_pattern": "data/v2/train-{i:05d}-of-00020.json.gz",
+        "count": 1
+      }
+    },
+    {
+      "name": "cosmopedia",
+      "path": "cosmopedia-v2",
+      "pattern": "**/*.parquet",
+      "text_field": "text",
+      "epochs": {
+        "fluorite": 1,
+        "quartz": 1
+      },
+      "hf": {
+        "repo": "HuggingFaceTB/smollm-corpus",
+        "file_pattern": "cosmopedia-v2/train-{i:05d}-of-00104.parquet",
+        "count": 4
+      }
+    },
+    {
+      "name": "soda",
+      "path": "soda",
+      "pattern": "**/*.parquet",
+      "parser": "soda",
+      "epochs": {
+        "fluorite": 1,
+        "quartz": 2
+      },
+      "hf": {
+        "repo": "allenai/soda",
+        "files": [
+          "train.parquet"
+        ]
+      }
+    }
+  ],
+  "sft": [
+    {
+      "name": "smoltalk",
+      "path": "smol-smoltalk",
+      "pattern": "**/train-*.parquet",
+      "parser": "smoltalk",
+      "topic_filter": true,
+      "oversample": {
+        "everyday": 4
+      },
+      "commercial": true,
+      "hf": {
+        "repo": "HuggingFaceTB/smol-smoltalk",
+        "file_pattern": "data/train-{i:05d}-of-00004.parquet",
+        "count": 4
+      }
+    },
+    {
+      "name": "ultrachat",
+      "path": "ultrachat",
+      "pattern": "**/train_sft-*.parquet",
+      "format": "messages",
+      "messages_field": "messages",
+      "topic_filter": true,
+      "commercial": true,
+      "hf": {
+        "repo": "HuggingFaceH4/ultrachat_200k",
+        "files": [
+          "data/train_sft-00000-of-00003-a3ecf92756993583.parquet",
+          "data/train_sft-00001-of-00003-0a1804bcb6ae68c6.parquet",
+          "data/train_sft-00002-of-00003-ee46ed25cfae92c6.parquet"
+        ]
+      }
+    },
+    {
+      "name": "dolly",
+      "path": "dolly",
+      "pattern": "**/*.jsonl",
+      "format": "qa",
+      "prompt_field": "instruction",
+      "context_field": "context",
+      "response_field": "response",
+      "topic_filter": true,
+      "commercial": true,
+      "hf": {
+        "repo": "databricks/databricks-dolly-15k",
+        "files": [
+          "databricks-dolly-15k.jsonl"
+        ]
+      }
+    },
+    {
+      "name": "oasst2",
+      "path": "oasst2",
+      "pattern": "**/train-*.parquet",
+      "parser": "oasst2",
+      "topic_filter": true,
+      "commercial": true,
+      "hf": {
+        "repo": "OpenAssistant/oasst2",
+        "files": [
+          "data/train-00000-of-00001-88ba0162028a73fc.parquet"
+        ]
+      }
+    },
+    {
+      "name": "helpsteer2",
+      "path": "helpsteer2",
+      "pattern": "**/*.jsonl.gz",
+      "parser": "helpsteer2",
+      "topic_filter": true,
+      "commercial": true,
+      "hf": {
+        "repo": "nvidia/HelpSteer2",
+        "files": [
+          "train.jsonl.gz"
+        ]
+      }
+    },
+    {
+      "name": "wiki_qa",
+      "path": "wikipedia-simple",
+      "pattern": "**/*.parquet",
+      "parser": "wiki_qa",
+      "topic_filter": false,
+      "commercial": true
+    },
+    {
+      "name": "no_robots",
+      "path": "no-robots",
+      "pattern": "**/train-*.parquet",
+      "parser": "no_robots",
+      "topic_filter": true,
+      "commercial": false,
+      "hf": {
+        "repo": "HuggingFaceH4/no_robots",
+        "files": [
+          "data/train-00000-of-00001.parquet"
+        ]
+      }
+    },
+    {
+      "name": "sciq",
+      "path": "sciq",
+      "pattern": "**/train-*.parquet",
+      "parser": "sciq",
+      "topic_filter": false,
+      "commercial": false,
+      "hf": {
+        "repo": "allenai/sciq",
+        "files": [
+          "data/train-00000-of-00001.parquet"
+        ]
+      }
+    }
+  ],
+  "context_8k": {
+    "pretrain_replay": [
+      {
+        "name": "cosmopedia",
+        "train_chunks": 500,
+        "val_chunks": 16
+      },
+      {
+        "name": "wiki",
+        "train_chunks": 400,
+        "val_chunks": 14
+      },
+      {
+        "name": "fineweb",
+        "train_chunks": 300,
+        "val_chunks": 10
+      }
+    ],
+    "long_chat": [
+      {
+        "name": "ultrachat",
+        "path": "ultrachat",
+        "pattern": "**/*.parquet",
+        "format": "messages",
+        "messages_field": "messages",
+        "max_files": 3,
+        "min_chars": 3000,
+        "min_turns": 4
+      }
+    ]
+  },
+  "wiki_sft": {
+    "articles_long": {
+      "path": "wikipedia-en",
+      "pattern": "**/*.parquet",
+      "max_files": 10
+    },
+    "articles_short": {
+      "path": "wikipedia-simple",
+      "pattern": "**/*.parquet",
+      "max_files": 10
+    },
+    "squad": {
+      "path": "squad_v2",
+      "pattern": "**/train*.parquet",
+      "hf": {
+        "repo": "rajpurkar/squad_v2",
+        "files": [
+          "squad_v2/train-00000-of-00001.parquet"
+        ]
+      }
+    },
+    "context_qa": [
+      {
+        "name": "dolly",
+        "path": "dolly",
+        "pattern": "**/*.jsonl",
+        "prompt_field": "instruction",
+        "context_field": "context",
+        "response_field": "response"
+      }
+    ],
+    "sciq": {
+      "path": "sciq",
+      "pattern": "**/*.parquet",
+      "commercial": false,
+      "hf": {
+        "repo": "allenai/sciq",
+        "files": [
+          "data/train-00000-of-00001.parquet"
+        ]
+      }
+    }
+  }
+}
